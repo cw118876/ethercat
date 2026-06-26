@@ -355,7 +355,8 @@ int ec_domain_finish(
             // All FMMUs prior to this point approved for next datagram
             valid_fmmu = fmmu;
             valid_start = candidate_start;
-            if (fmmu->logical_domain_offset + fmmu->data_size - datagram_offset
+        }
+        if (fmmu->logical_domain_offset + fmmu->data_size - datagram_offset
                     > EC_MAX_DATA_SIZE) {
                 // yet the new candidate exceeds the datagram size, so we
                 // use the last known valid candidate to create the datagram
@@ -366,8 +367,7 @@ int ec_domain_finish(
 
                 datagram_offset = valid_start;
                 datagram_count++;
-                datagram_first_fmmu = fmmu;
-            }
+                datagram_first_fmmu = valid_fmmu;
         }
         if (fmmu->logical_domain_offset + fmmu->data_size > candidate_start) {
             candidate_start = fmmu->logical_domain_offset + fmmu->data_size;
